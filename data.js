@@ -128,7 +128,7 @@ const CONFIG = {
      ------------------------------------------------------------------------ */
   reminder: {
     enabled: true, // false = plus aucun mail
-    siteUrl: "https://ton-pseudo.github.io/calendrier-avent/", // ← l'adresse de ton GitHub Pages
+    siteUrl: "https://scoobylovesu.github.io/nsx-loves-cam/", // ← l'adresse de ton GitHub Pages
     fromName: "Ton calendrier de l'Avent", // nom affiché comme expéditeur
     subject: "🎁 Case n°{jour} : tu l'as ouverte ?",
     subjectBonus: "✨ Une case bonus t'attend…", // objet du mail du 25
