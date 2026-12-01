@@ -180,7 +180,7 @@ const SURPRISES = [
     type: "coupon",
     title: "Bon pour",
     offer: "Un petit-déjeuner au lit",
-    details: "Croissants tout chauds, jus d'orange pressé, café comme tu l'aimes… câlins inclus.",
+    details: "Croissants tout chauds, jus d'orange, thé...",
     validity: "Valable un week-end au choix · jusqu'au 31 janvier 2027",
   },
   {
@@ -196,8 +196,8 @@ const SURPRISES = [
     type: "quiz",
     question: "Où a eu lieu notre tout premier rendez-vous ?",
     choices: [
-      "Au café en bas de chez toi",
-      "Au cinéma",
+      "A l'ESG",
+      "Au rose bonbon",
       "Sur les quais, au bord de l'eau",
     ],
     answer: 2,
@@ -205,9 +205,7 @@ const SURPRISES = [
     reward: {
       type: "message",
       title: "Ce soir-là…",
-      text: `J'étais tellement stressé que j'ai changé trois fois de t-shirt. Et puis tu es arrivée, tu as souri, et tout le stress s'est envolé.
-
-        On a marché pendant des heures sans voir le temps passer. Je crois que c'est ce soir-là que j'ai su.`,
+      text: `De base c'était juste une balade, et ca ne devait "pas être un date"`,
       signature: "Noan",
     },
   },
@@ -216,7 +214,7 @@ const SURPRISES = [
     type: "coupon",
     title: "Bon pour",
     offer: "Un massage de 30 minutes",
-    details: "Huile chaude, bougies, playlist douce. Prolongation possible si tu fais les yeux doux.",
+    details: "Crême, bougies, playlist douce.",
     validity: "Valable n'importe quel soir de la semaine",
   },
   {
