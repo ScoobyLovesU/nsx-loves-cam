@@ -40,7 +40,7 @@ const CONFIG = {
   //         réinitialisation, test du SMS) + raccourcis console (advent.help()).
   // ⚠ REPASSE À false AVANT DE LUI ENVOYER LE LIEN.
   // (Avec false, tu peux toujours ajouter ?debug=true à l'URL pour tester.)
-  debug: true,
+  debug: false,
 
   // Année du calendrier (les cases se débloquent du 1er au 24 décembre)
   year: 2026,
