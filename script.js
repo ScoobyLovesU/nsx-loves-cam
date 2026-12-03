@@ -1688,8 +1688,9 @@
     return HAS_BONUS && (allUnlocked() || unlockedDay() >= BONUS_DAY);
   }
 
+  /** L'album est toujours accessible : il se remplit au fil des cases ouvertes. */
   function isAlbumAvailable() {
-    return allUnlocked() || unlockedDay() >= 24;
+    return true;
   }
 
   function collectCoupons() {
@@ -1803,7 +1804,10 @@
     const stage = h(
       "div",
       { class: "stage album" },
-      h("p", { class: "album__intro", text: "Toutes nos photos, tous mes mots et mes messages, réunis au même endroit." }),
+      h("p", {
+        class: "album__intro",
+        text: "Toutes nos photos, tous mes mots et mes messages, réunis au même endroit. L'album s'enrichit à chaque case que tu ouvres ✨",
+      }),
       items.length ? h("div", { class: "album__grid" }, items) : h("p", { class: "wallet__empty", text: "L'album se remplira au fil des cases que tu ouvres ✨" }),
       missing
         ? h("p", { class: "wallet__hidden", text: `Encore ${missing} souvenir${missing > 1 ? "s" : ""} à découvrir dans tes cases.` })
