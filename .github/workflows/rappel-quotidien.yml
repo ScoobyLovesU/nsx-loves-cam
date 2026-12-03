@@ -1,12 +1,27 @@
+# ============================================================================
+# Mail de rappel du soir — du 1er au 25 décembre (le 25 : case bonus)
+#
+# À configurer une seule fois dans GitHub :
+#   Settings → Secrets and variables → Actions → New repository secret
+#     SMTP_USER  → ton adresse Gmail (l'expéditeur)
+#     SMTP_PASS  → un « mot de passe d'application » Gmail (16 caractères)
+#     MAIL_TO    → son adresse mail
+#   (Autre fournisseur que Gmail ? Ajoute aussi SMTP_HOST et SMTP_PORT.)
+#
+# Tester : onglet Actions → « Rappel du calendrier » → Run workflow
+#   (tu peux choisir un jour et mettre TON adresse pour recevoir le test)
+# ============================================================================
+
 name: Rappel du calendrier
 
 on:
   schedule:
-    # Heure UTC ! 19h25 UTC = 20h25 à Paris en décembre (UTC+1).
-    # GitHub démarre souvent les tâches planifiées avec quelques minutes de
-    # retard, d'où l'avance de 5 minutes. Jours 1 à 25, mois 12 uniquement.
-    # (Le script ne fait rien le 25 si tu as supprimé la case bonus.)
-    - cron: "25 19 1-25 12 *"
+    # Heure UTC ! 17h25 UTC = 18h25 à Paris en décembre (UTC+1).
+    # Programmé 2 h plus tôt que l'heure voulue (20h30) pour compenser le
+    # retard observé de GitHub sur les tâches planifiées. Ce retard varie :
+    # ajuste l'heure ici si les mails arrivent trop tôt ou trop tard.
+    # Jours 1 à 25, mois 12 uniquement.
+    - cron: "25 17 1-25 12 *"
   workflow_dispatch:
     inputs:
       jour:
