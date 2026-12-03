@@ -189,7 +189,7 @@ const SURPRISES = [
     src: "assets/img/jour-03.jpg",
     alt: "Notre première photo ensemble",
     caption: "Notre toute première photo ensemble",
-    date: "Juin 2023",
+    date: "Septembre 2025",
   },
   {
     day: 4,
