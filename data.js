@@ -197,8 +197,8 @@ const SURPRISES = [
     question: "Où a eu lieu notre tout premier rendez-vous ?",
     choices: [
       "A l'ESG",
-      "Au rose bonbon",
       "Sur les quais, au bord de l'eau",
+      "Au rose bonbon",
     ],
     answer: 2,
     successMessage: "Bonne réponse !",
