@@ -107,10 +107,17 @@
     <span id="next-pill-text"></span>
   </div>
 
-  <!-- Panneau de debug (debug: true dans data.js, ou ?debug=true) -->
+  <!-- Connexion admin (identifiants dans data.js → CONFIG.admin) -->
+  <button type="button" class="login-btn" id="login-btn" hidden aria-label="Connexion admin" title="Connexion">🔑</button>
+
+  <!-- Panneau de debug (debug: true dans data.js, ?debug=true, ou connexion admin) -->
   <aside class="debug" id="debug" hidden>
     <button type="button" class="debug__toggle" id="debug-toggle" aria-expanded="false" aria-controls="debug-panel">🧪 Debug</button>
     <div class="debug__panel" id="debug-panel" hidden>
+      <div class="debug__admin" id="debug-admin" hidden>
+        <span>👤 Connecté en admin</span>
+        <button type="button" id="debug-logout">Se déconnecter</button>
+      </div>
       <p class="debug__warn" id="debug-warn" hidden>⚠ <code>debug: true</code> dans data.js — à repasser à <code>false</code> avant de lui envoyer le lien !</p>
 
       <p class="debug__title">Cases</p>
