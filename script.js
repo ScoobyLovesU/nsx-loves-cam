@@ -26,8 +26,23 @@
   }
 
   const params = new URLSearchParams(window.location.search);
+  // Session admin (connexion via le bouton 🔑) : mémorisée sur cet appareil
+  const ADMIN_KEY = `${CONFIG.storageKey || "advent-calendar"}-admin`;
+  const ADMIN_ENABLED = !!(CONFIG.admin && CONFIG.admin.enabled !== false && CONFIG.admin.password);
+  const ADMIN_SESSION = (() => {
+    if (!ADMIN_ENABLED) return false;
+    try {
+      return localStorage.getItem(ADMIN_KEY) === "1";
+    } catch {
+      return false;
+    }
+  })();
+
   const DEBUG =
-    CONFIG.debug === true || params.get("debug") === "true" || params.get("test") === "true";
+    CONFIG.debug === true ||
+    params.get("debug") === "true" ||
+    params.get("test") === "true" ||
+    ADMIN_SESSION;
 
   const clampDay = (n) => Math.min(Math.max(n, 0), 25);
 
@@ -2102,6 +2117,16 @@
       console.warn("[Calendrier] ⚠ debug: true dans data.js — pense à le repasser à false avant d'envoyer le lien !");
     }
 
+    // Connecté via le bouton 🔑 : bouton de déconnexion
+    if (ADMIN_SESSION) {
+      $("#debug-admin").hidden = false;
+      $("#debug-logout").addEventListener("click", () => {
+        try { localStorage.removeItem(ADMIN_KEY); } catch { /* rien */ }
+        toast("Déconnecté 👋");
+        setTimeout(() => window.location.reload(), 500);
+      });
+    }
+
     // Liste des dates simulables
     const select = $("#debug-day");
     select.append(
@@ -2188,6 +2213,80 @@
   }
 
   /* ------------------------------------------------------------------------
+     Connexion admin (bouton 🔑 en haut à droite)
+     Rappel : site 100 % statique, la vérification se fait dans le navigateur.
+     C'est un verrou « de politesse », pas une vraie sécurité.
+     ------------------------------------------------------------------------ */
+  function openLogin() {
+    currentDay = null;
+    openedFrom = null;
+    modalEyebrow.textContent = "Accès réservé";
+    modalTitle.textContent = "Connexion 🔑";
+    openModal();
+
+    const error = h("p", { class: "login__error", "aria-live": "polite" });
+    const user = h("input", {
+      class: "login__input",
+      id: "login-user",
+      name: "username",
+      type: "text",
+      autocomplete: "username",
+      autocapitalize: "none",
+      spellcheck: "false",
+      required: true,
+    });
+    const pass = h("input", {
+      class: "login__input",
+      id: "login-pass",
+      name: "password",
+      type: "password",
+      autocomplete: "current-password",
+      required: true,
+    });
+    const form = h(
+      "form",
+      { class: "stage login", novalidate: true },
+      h("label", { class: "login__label", for: "login-user", text: "Identifiant" }),
+      user,
+      h("label", { class: "login__label", for: "login-pass", text: "Mot de passe" }),
+      pass,
+      error,
+      h("button", { type: "submit", class: "btn btn--gold", text: "Se connecter" })
+    );
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const ok =
+        user.value.trim() === String(CONFIG.admin.username ?? "") &&
+        pass.value === String(CONFIG.admin.password ?? "");
+      if (!ok) {
+        error.textContent = "Identifiant ou mot de passe incorrect.";
+        pass.value = "";
+        shake(form);
+        Sound.wrong();
+        pass.focus();
+        return;
+      }
+      try { localStorage.setItem(ADMIN_KEY, "1"); } catch { /* rien */ }
+      Sound.success();
+      error.className = "login__error is-success";
+      error.textContent = "Connecté ! Activation du mode debug…";
+      setTimeout(() => window.location.reload(), 600);
+    });
+
+    mount(form);
+    setTimeout(() => user.focus({ preventScroll: true }), REDUCED_MOTION ? 0 : 350);
+  }
+
+  function initAdminLogin() {
+    const btn = $("#login-btn");
+    // Déjà en mode debug (connecté, ?debug=true ou debug: true) → le panneau prend la place
+    if (!ADMIN_ENABLED || DEBUG) return;
+    btn.hidden = false;
+    btn.addEventListener("click", openLogin);
+  }
+
+  /* ------------------------------------------------------------------------
      Démarrage
      ------------------------------------------------------------------------ */
   Store.load();
@@ -2196,6 +2295,7 @@
   initSoundControls();
   initTree();
   initHeroActions();
+  initAdminLogin();
   initDebug();
   renderGrid({ intro: true });
   tick();
