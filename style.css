@@ -1878,6 +1878,104 @@ body.is-waiting { overflow: hidden; }
   word-break: break-all;
 }
 
+/* ---------- Connexion admin ---------- */
+.login-btn {
+  position: fixed;
+  top: max(10px, env(safe-area-inset-top));
+  right: 10px;
+  z-index: 950;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--glass-border);
+  background: rgba(10, 18, 48, 0.75);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  font-size: 1rem;
+  cursor: pointer;
+  opacity: 0.55;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  transition: opacity 0.2s, transform 0.15s;
+}
+
+.login-btn[hidden] { display: none; }
+.login-btn:hover,
+.login-btn:focus-visible { opacity: 1; }
+.login-btn:focus-visible { outline: 2px solid var(--gold-300); outline-offset: 2px; }
+.login-btn:active { transform: scale(0.92); }
+
+.login {
+  display: flex;
+  flex-direction: column;
+}
+
+.login__label {
+  margin: 0 0 6px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.login__input {
+  width: 100%;
+  margin-bottom: 14px;
+  padding: 13px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(230, 195, 106, 0.3);
+  background: rgba(6, 11, 28, 0.5);
+  color: var(--text);
+  font: inherit;
+  font-size: 1rem; /* 16 px : évite le zoom automatique sur iPhone */
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.login__input:focus {
+  outline: none;
+  border-color: var(--gold-400);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+}
+
+.login__error {
+  min-height: 1.3em;
+  margin: 0;
+  font-size: 0.88rem;
+  color: #f2a3a3;
+}
+
+.login__error.is-success { color: var(--gold-300); }
+
+.login.is-shaking { animation: shake 0.45s; }
+
+.debug__admin {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(212, 175, 55, 0.12);
+  border: 1px solid rgba(230, 195, 106, 0.35);
+}
+
+.debug__admin[hidden] { display: none; }
+
+.debug__admin button {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(230, 195, 106, 0.4);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.debug__admin + .debug__warn[hidden] + .debug__title { margin-top: 0; }
+
 /* ---------- Écrans plus larges ---------- */
 @media (min-width: 380px) {
   .grid { gap: 12px; }
