@@ -42,6 +42,19 @@ const CONFIG = {
   // (Avec false, tu peux toujours ajouter ?debug=true à l'URL pour tester.)
   debug: false,
 
+  // 🔑 CONNEXION ADMIN — petit bouton 🔑 en haut à droite de l'écran.
+  // Avec le bon identifiant et le bon mot de passe, tu retrouves toutes les
+  // fonctions du mode debug, sur cet appareil uniquement (jusqu'à « Se déconnecter »).
+  // ⚠ Ce fichier est public : n'importe qui ouvrant le code source peut lire ces
+  //   identifiants, et « admin / admin » se devine en deux secondes.
+  //   Choisis-en d'autres si tu ne veux pas qu'elle puisse tout débloquer.
+  // enabled: false → le bouton 🔑 disparaît complètement.
+  admin: {
+    enabled: true,
+    username: "admin",
+    password: "admin",
+  },
+
   // Année du calendrier (les cases se débloquent du 1er au 24 décembre)
   year: 2026,
 
