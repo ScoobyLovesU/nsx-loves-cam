@@ -254,14 +254,14 @@ const SURPRISES = [
     day: 8,
     type: "message",
     title: "8 choses que j'aime chez toi",
-    text: `1. Ton rire, surtout quand tu ne peux plus t'arrêter.
-      2. La façon dont tu fronces le nez quand tu réfléchis.
-      3. Ta gentillesse avec absolument tout le monde.
-      4. Tes messages pleins d'emojis à 7 h du matin.
-      5. Ta manière de voler la couverture (oui, je l'ai remarqué).
-      6. Ton courage, même quand tu doutes.
+    text: `1. Ta petite incitation à rire lorsque je ne rigole pas directement.
+      2. Le talent que tu as à faire semblant de m'écouter quand tu fais deux choses à la fois.
+      3. Ton petit quart d'heure de folie tous les soirs (ou presque).
+      4. Tes emojis en caractères, genre ;) ou :) ou <3.
+      5. Ta manière de me réveiller en douceur le matin (à grand coup de lumière en pleine tête).
+      6. Ton amour et ta proximité avec tes proches.
       7. Tes câlins qui réparent les mauvaises journées.
-      8. Le simple fait que tu sois toi.`,
+      8. Le simple fait que tu sois toi, et que tu sois dans ma vie.`,
     signature: "Et la liste continue…",
   },
   {
