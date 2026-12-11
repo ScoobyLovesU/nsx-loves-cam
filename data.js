@@ -295,9 +295,9 @@ const SURPRISES = [
     day: 11,
     type: "photo",
     src: "assets/img/jour-11.jpg",
-    alt: "Toi en plein fou rire",
-    caption: "Ton plus beau fou rire",
-    date: "Été 2024",
+    alt: "Toi avec ton meilleur flow",
+    caption: "Trop mimi",
+    date: "Août 2026",
   },
   {
     day: 12,
@@ -308,7 +308,7 @@ const SURPRISES = [
       glissé là où tu ne cherches jamais…
       un secret de papier attend
       que tu tournes la bonne page.`,
-    hint: "Regarde dans la bibliothèque du salon, derrière ton livre préféré 📚",
+    hint: "Regarde là où se trouve la culture",
   },
   {
     day: 13,
