@@ -296,7 +296,7 @@ const SURPRISES = [
     type: "photo",
     src: "assets/img/jour-11.jpg",
     alt: "Toi avec ton meilleur flow",
-    caption: "Trop mimi",
+    caption: "Toi avec ton meilleur flow",
     date: "Août 2026",
   },
   {
