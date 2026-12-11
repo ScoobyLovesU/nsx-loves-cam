@@ -302,7 +302,7 @@ const SURPRISES = [
   {
     day: 12,
     type: "indice",
-    label: "Chasse au trésor · Étape 1/2",
+    label: "Chasse au trésor",
     title: "Là où les histoires dorment",
     clue: `Entre deux romans que tu adores,
       glissé là où tu ne cherches jamais…
