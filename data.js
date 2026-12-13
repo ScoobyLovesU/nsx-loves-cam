@@ -313,12 +313,12 @@ const SURPRISES = [
   {
     day: 13,
     type: "message",
-    title: "Un souvenir que je n'oublierai jamais",
-    text: `Tu te souviens de cette fois où on s'est retrouvés trempés sous l'orage, sans parapluie, à des kilomètres de la maison ?
+    title: "Tu te souviens de notre premier message ?",
+    text: `Je n'avais jamais DM une fille avant toi je crois, et je ne savais pas trop comment m'y prendre.
+      
+      Un "t'es la vraie ?", ca me semblait être le bon équilibre entre humour et naturel.
 
-      Tu aurais pu râler. À la place, tu as éclaté de rire et tu m'as pris la main pour courir sous la pluie.
-
-      C'est l'un de mes souvenirs préférés. Avec toi, même les galères deviennent de belles histoires.`,
+      J'avoue ça fait un peu brut (surtout que tu as mit un petit temps avant de répondre et j'ai eu peur de prendre un vu), mais c'est un message que je ne regrette ABSOLUMENT PAS (je t'aime)`,
     signature: "Noan",
   },
   {
@@ -327,25 +327,25 @@ const SURPRISES = [
     title: "Bon pour",
     offer: "Un joker « Tu as raison »",
     details: "À dégainer pendant n'importe quel débat : je capitule immédiatement et je te donne raison. Sans discuter.",
-    validity: "Usage unique · utilisation stratégique recommandée",
+    validity: "Usage unique (abuse pas non plus)",
   },
   {
     day: 15,
     type: "quiz",
     question: "Quelle chanson est devenue « notre » chanson ?",
     choices: [
-      "La Vie en rose",
+      "Innerbloom",
       "Perfect",
-      "Je te promets",
+      "Only You",
     ],
     answer: 0,
-    successMessage: "Oui ! Rien que d'y penser, je l'ai dans la tête 🎶",
+    successMessage: "Oui ! (même si Only You, je la retient aussi pour la symbolique et les souvenirs)",
     reward: {
       type: "photo",
       src: "assets/img/jour-15.jpg",
-      alt: "Nous deux en train de danser",
-      caption: "Le soir où on a dansé dessus pour la première fois",
-      date: "Décembre 2023",
+      alt: "Ta course légendaire",
+      caption: "La première photo que j'ai de toi dans ma galerie (tu m'avais fait galérer pour que je trouve ta date de naissance)",
+      date: "Septembre 2025",
     },
   },
   {
