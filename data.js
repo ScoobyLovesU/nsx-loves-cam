@@ -359,17 +359,13 @@ const SURPRISES = [
   {
     day: 17,
     type: "message",
-    title: "Un petit poème (fait maison)",
-    text: `Il y a ton rire le matin,
-      qui fait fondre le givre aux fenêtres,
-      il y a ta main dans ma main
-      quand le monde se fait trop bête.
+    title: "Nos prochains chapitres ✨",
+    text: `On arrive bientôt à la fin de l'année, et j'avais juste envie de te dire que j'ai trop hâte de voir ce que 2027 nous réserve.
 
-      Il y a nos dimanches sans fin,
-      nos plaids, nos films, nos tasses de thé…
-      Et moi qui compte, chaque matin,
-      la chance de t'avoir trouvée.`,
-    signature: "Ton poète du dimanche",
+      Des nouveaux voyages (le + possible j'espère), des dimanches à rien faire, des fous rires pour rien, et plein de projets à deux.
+
+      Peu importe ce qu'on fait, tant que c'est avec toi, je sais que ce sera bien.`,
+    signature: "Noan",
   },
   {
     day: 18,
