@@ -351,9 +351,9 @@ const SURPRISES = [
   {
     day: 16,
     type: "audio",
-    title: "Un message rien que pour tes oreilles",
-    src: "assets/audio/jour-16.mp3",
-    text: "Mets tes écouteurs, installe-toi confortablement… et appuie sur lecture 🎧",
+    title: "Petit message à écouter seule",
+    src: "assets/img/jour-16.mp3",
+    text: "Écoute ça seule, tranquillement.",
     signature: "Noan",
   },
   {
