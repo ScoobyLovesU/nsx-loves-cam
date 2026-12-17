@@ -369,14 +369,11 @@ const SURPRISES = [
   },
   {
     day: 18,
-    type: "indice",
-    label: "Chasse au trésor · Étape 2/2",
-    title: "Froid comme l'hiver",
-    clue: `Je suis toujours glacé mais j'ai le cœur tendre,
-      tu m'ouvres souvent sans rien attendre…
-      Aujourd'hui, entre le beurre et la confiture,
-      une douceur t'attend, c'est sûr.`,
-    hint: "Ouvre le frigo, étagère du milieu 🧊",
+    type: "coupon",
+    title: "Bon pour",
+    offer: "Une séance au cinéma (le film de ton choix, je ne dois pas râler)",
+    details: "Le film de ton choix, quand tu veux, et je m'occupe de tout réserver.",
+    validity: "Dès maintenant, et toute l'année 2027",
   },
   {
     day: 19,
